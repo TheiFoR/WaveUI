@@ -1,6 +1,5 @@
 {
   "name": "wave-ui",
-  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "Wave UI Kit: the component library (library/) and its preview site (preview/).",
@@ -10,12 +9,20 @@
   ],
   "scripts": {
     "dev": "vite ./preview",
-    "build": "npm run build -w library && npm run build -w preview",
+    "prebuild": "node -e \"require('node:fs').mkdirSync('releases', { recursive: true })\"",
+    "build": "npm pack -w library --pack-destination ./releases --loglevel=error",
     "build:lib": "npm run build -w library",
-    "build:preview": "npm run build -w preview",
+    "build:preview": "npm run build -w preview --loglevel=error",
+    "build:release": "npm run build:preview --loglevel=error && npm run build --loglevel=error && node scripts/check-release.js",
+    "check": "npm run typecheck --loglevel=error && npm run lint:css --loglevel=error",
+    "test": "node --test",
+    "check:release": "npm run check --loglevel=error && npm test --loglevel=error && npm run build:release --loglevel=error",
     "preview": "npm run preview -w preview",
     "typecheck": "npm run typecheck -w library && npm run typecheck -w preview",
     "lint:css": "npm run lint:css -w library",
-    "pack:lib": "npm pack -w library"
+    "pack:lib": "npm run build"
+  },
+  "devDependencies": {
+    "yarn": "1.22.22"
   }
 }

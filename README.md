@@ -1,70 +1,65 @@
-# Wave UI Kit
+# Wave UI
 
-Библиотека интерфейсных компонентов на Vue 3 и сайт-превью, который показывает все её возможности.
+18 компонентов для Vue 3 с поддержкой TypeScript.
 
-```text
-WaveUI/
-├── library/   # сама библиотека — npm-пакет wave-ui-kit, его подключают другие проекты
-└── preview/   # сайт-превью — витрина всех компонентов, токенов и состояний
+[Релизы](https://github.com/TheiFoR/WaveUI/releases)
+
+## Установка
+
+Вместо `URL_АРХИВА` вставьте ссылку на `.tgz` нужной версии из [релизов](https://github.com/TheiFoR/WaveUI/releases).
+
+**Yarn**
+
+```sh
+yarn add --exact vue@3.5.42 @lucide/vue@1.96.0 "URL_АРХИВА"
 ```
 
-В библиотеке 18 компонентов, разложенных по группам: кнопки, переключатели, поля ввода,
-выпадающие списки, чипы, иконки, панель, всплывающие элементы и уведомления.
-Полный список — в [library/README.md](library/README.md).
+**npm**
 
-Обе папки — npm workspaces одного репозитория, зависимости ставятся один раз из корня.
-Превью подключает библиотеку как обычный потребитель (`import … from 'wave-ui-kit'`),
-но берёт её прямо из исходников `library/src`, поэтому правки компонентов видны сразу, без пересборки.
+```sh
+npm install --save-exact vue@3.5.42 @lucide/vue@1.96.0 "URL_АРХИВА"
+```
+
+Для локального архива укажите путь, например `file:../downloads/wave-ui-kit-0.1.0.tgz`.
+
+## Подключить компоненты
+
+Один раз импортируйте стили в `main.ts` или `main.js`.
+
+```ts
+import 'wave-ui-kit/style.css'
+```
+
+Добавьте кнопку в `App.vue`.
+
+```vue
+<script setup lang="ts">
+import { UiButton } from 'wave-ui-kit'
+</script>
+
+<template>
+  <UiButton>Сохранить</UiButton>
+</template>
+```
+
+## Запустить превью
+
+Для первого запуска скачайте исходники через **Code → Download ZIP**. Распакуйте архив и выполните команды в корне Wave UI.
+
+```sh
+npm ci
+npm run dev
+```
+
+При следующих запусках достаточно `npm run dev`.
 
 ## Команды
 
-Запускаются из корня репозитория.
-
 | Команда | Что делает |
 | --- | --- |
-| `npm ci` | устанавливает обе части по точным версиям из `package-lock.json` |
-| `yarn dev` или `npm run dev` | превью по HTTP на порту 5273 и HTTPS на 5274, [включая доступ с телефона](preview/README.md#доступ-с-телефона) |
-| `npm run build:lib` | собирает библиотеку в `library/dist`: JS (ES и CJS), `style.css`, типы |
-| `npm run build:preview` | собирает превью в `preview/dist` |
-| `npm run build` | собирает обе части |
-| `npm run preview` | раздаёт собранное превью |
-| `npm run typecheck` | проверяет типы библиотеки и превью |
-| `npm run lint:css` | проверяет, что стили компонентов используют только токены |
-| `npm run pack:lib` | собирает архив пакета `wave-ui-kit-<версия>.tgz` |
-
-## Версии зависимостей
-
-Для чистой установки и сборки используйте `npm ci` из корня. Команда заменяет
-`node_modules`, поэтому перед ней остановите локальный сервер. После установки
-можно по-прежнему запускать превью через `yarn dev`.
-
-Файлы `library/package.json` и `preview/package.json` задают точные версии
-прямых зависимостей сборки. Корневой `package-lock.json` фиксирует и вложенные
-зависимости. Храните эти файлы и `.npmrc` вместе в Git.
-
-Для добавления или обновления пакета укажите его версию в `npm install`.
-Настройка `save-exact=true` в `.npmrc` сохраняет точную версию автоматически.
-При обновлении Vue или Lucide укажите одну и ту же версию в `peerDependencies`
-и `devDependencies` библиотеки, а также в `dependencies` превью. Проверяйте
-результат через `npm run typecheck`, `npm run lint:css` и `npm run build`.
-
-## Подключение к другому проекту
-
-1. Соберите библиотеку: `npm run build:lib`.
-2. Добавьте её в зависимости проекта — ссылкой на папку или архивом из `npm run pack:lib`:
-
-   ```json
-   "wave-ui-kit": "file:../WaveUI/library"
-   ```
-
-3. Один раз подключите стили в точке входа и импортируйте компоненты:
-
-   ```js
-   import 'wave-ui-kit/style.css'
-   import { UiButton, UiInput } from 'wave-ui-kit'
-   ```
-
-Wave UI требует точных версий Vue и Lucide в подключающем проекте.
-Установите их командой `npm install --save-exact vue@3.5.42 @lucide/vue@1.96.0`
-и сохраните собственный `package-lock.json` сайта.
-Подробнее о пакете — в [library/README.md](library/README.md), о витрине — в [preview/README.md](preview/README.md).
+| `yarn dev` | Запускает превью |
+| `yarn check` | Проверяет типы и стили |
+| `yarn test` | Запускает тесты |
+| `yarn build` | Собирает архив библиотеки в `releases/` |
+| `yarn build:preview` | Собирает превью в `preview/dist/` |
+| `yarn check:release` | Запускает проверки и тесты, собирает превью и проверяет архив библиотеки |

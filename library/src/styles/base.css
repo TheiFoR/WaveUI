@@ -2,8 +2,7 @@
  * Base styles of Wave UI Kit: font, small resets, focus outline
  * and a thin scrollbar helper. Loaded once together with tokens.css.
  *
- * The kit does not download fonts itself. Load Inter in your app
- * (see README.md). Until then the system font is used.
+ * The system font is used until your app loads Inter.
  */
 
 /* ---------- Page ---------- */

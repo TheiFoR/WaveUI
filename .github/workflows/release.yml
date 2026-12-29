@@ -87,6 +87,22 @@ jobs:
             exit 1
           fi
 
+      # Prefer the versioned Markdown file, then the tag annotation, then GitHub's notes.
+      - name: Select release notes
+        run: |
+          file="changelogs/$TAG.md"
+          if [[ -f "$file" ]]; then
+            if ! grep -q '[^[:space:]]' "$file"; then
+              echo "::error file=$file::Release notes are empty."
+              exit 1
+            fi
+            echo "NOTES_OPTION=--notes-file=$file" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_EVENT_NAME" == "push" ]] && [[ "$(git cat-file -t "refs/tags/$TAG")" == "tag" ]]; then
+            echo "NOTES_OPTION=--notes-from-tag" >> "$GITHUB_ENV"
+          else
+            echo "NOTES_OPTION=--generate-notes" >> "$GITHUB_ENV"
+          fi
+
       # Prepare the project's Node.js environment.
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
@@ -109,9 +125,14 @@ jobs:
 
           echo "Building Wave UI $VERSION"
 
-      # Validate TypeScript, CSS, preview and the packaged library.
-      - name: Check and build release
-        run: npm run check:release
+      - name: Check types and styles
+        run: npm run check
+
+      - name: Run all tests
+        run: npm test
+
+      - name: Build preview and verify package
+        run: npm run build:release
 
       # Manual runs create the tag only after a successful build.
       - name: Create Git tag
@@ -124,8 +145,7 @@ jobs:
             -f ref="refs/tags/$TAG" \
             -f sha="$GITHUB_SHA"
 
-      # Generate release notes and attach the verified package.
-      # Publication requires manual confirmation on GitHub.
+      # Leave publication to the release author.
       - name: Create release draft
         env:
           GH_TOKEN: ${{ github.token }}
@@ -134,6 +154,6 @@ jobs:
             releases/*.tgz \
             --verify-tag \
             --title "Wave UI $TAG" \
-            --generate-notes \
+            "$NOTES_OPTION" \
             --prerelease=${{ contains(env.TAG, '-') }} \
             --draft

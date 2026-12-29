@@ -1,6 +1,5 @@
 {
   "name": "wave-ui-preview",
-  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "Preview site that shows everything in Wave UI Kit.",

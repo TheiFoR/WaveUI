@@ -1,14 +1,19 @@
-# Keep only the two workspaces and their shared project files at the root.
+# Track the workspaces, scripts and shared project files.
 /*
+!/.github/
 !/.gitignore
 !/.npmrc
+!/.yarnrc
 !/package.json
 !/package-lock.json
 !/README.md
+!/changelogs/
 !/library/
 !/preview/
+!/scripts/
 
 # Dependencies and build output
+/releases/
 node_modules/
 dist/
 coverage/

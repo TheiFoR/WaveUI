@@ -1,6 +1,6 @@
 {
   "name": "wave-ui-kit",
-  "version": "0.3.0",
+  "version": "0.0.0",
   "private": false,
   "type": "module",
   "description": "Wave UI Kit: reusable Vue 3 components, design tokens and composables.",
