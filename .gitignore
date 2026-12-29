@@ -1,0 +1,29 @@
+# Keep only the two workspaces and their shared project files at the root.
+/*
+!/.gitignore
+!/.npmrc
+!/package.json
+!/package-lock.json
+!/README.md
+!/library/
+!/preview/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tgz
+*.tsbuildinfo
+
+# Local files inside either workspace
+.agents/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+Thumbs.db

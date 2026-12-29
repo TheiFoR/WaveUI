@@ -1,0 +1,21 @@
+{
+  "name": "wave-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wave UI Kit: the component library (library/) and its preview site (preview/).",
+  "workspaces": [
+    "library",
+    "preview"
+  ],
+  "scripts": {
+    "dev": "vite ./preview",
+    "build": "npm run build -w library && npm run build -w preview",
+    "build:lib": "npm run build -w library",
+    "build:preview": "npm run build -w preview",
+    "preview": "npm run preview -w preview",
+    "typecheck": "npm run typecheck -w library && npm run typecheck -w preview",
+    "lint:css": "npm run lint:css -w library",
+    "pack:lib": "npm pack -w library"
+  }
+}

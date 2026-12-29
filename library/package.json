@@ -1,0 +1,48 @@
+{
+  "name": "wave-ui-kit",
+  "version": "0.3.0",
+  "private": false,
+  "type": "module",
+  "description": "Wave UI Kit: reusable Vue 3 components, design tokens and composables.",
+  "main": "./dist/wave-ui-kit.cjs",
+  "module": "./dist/wave-ui-kit.js",
+  "types": "./dist/types/library.d.ts",
+  "style": "./dist/style.css",
+  "exports": {
+    ".": {
+      "types": "./dist/types/library.d.ts",
+      "import": "./dist/wave-ui-kit.js",
+      "require": "./dist/wave-ui-kit.cjs"
+    },
+    "./style.css": {
+      "types": "./style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "style.css.d.ts"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc --project tsconfig.build.json",
+    "typecheck": "vue-tsc --noEmit",
+    "lint:css": "stylelint \"src/components/**/*.vue\" \"src/styles/*.css\"",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@lucide/vue": "1.96.0",
+    "vue": "3.5.42"
+  },
+  "devDependencies": {
+    "@lucide/vue": "1.96.0",
+    "@vitejs/plugin-vue": "6.0.8",
+    "postcss-html": "2.0.0",
+    "stylelint": "17.16.0",
+    "stylelint-declaration-strict-value": "1.12.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vue": "3.5.42",
+    "vue-tsc": "3.3.11"
+  }
+}

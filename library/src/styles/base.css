@@ -1,0 +1,123 @@
+/*
+ * Base styles of Wave UI Kit: font, small resets, focus outline
+ * and a thin scrollbar helper. Loaded once together with tokens.css.
+ *
+ * The kit does not download fonts itself. Load Inter in your app
+ * (see README.md). Until then the system font is used.
+ */
+
+/* ---------- Page ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink-soft);
+  background: var(--color-bg);
+  font: var(--text-sm)/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+/* ---------- Form controls ---------- */
+/* Controls use the page font and color instead of the browser defaults. */
+button,
+input,
+select {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Lets inputs shrink inside flex rows. */
+input,
+select {
+  min-width: 0;
+}
+
+/* ---------- Keyboard focus ---------- */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* ---------- Helpers ---------- */
+/* Hides content visually but keeps it for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Regular circular corners instead of the default iOS superellipse, for this element and everything inside. */
+.radius-round {
+  --radius-shape: var(--radius-shape-round);
+}
+
+/* Thin gray scrollbar without arrow buttons, e.g. for dropdown lists. */
+.ui-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-muted) transparent;
+}
+
+.ui-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.ui-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+}
+
+.ui-scrollbar::-webkit-scrollbar-track,
+.ui-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.ui-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ---------- Reduced motion ---------- */
+/* Turns off animations for people who asked their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
